@@ -705,6 +705,13 @@
     </div>
   </footer>
 
+  <!-- Sticky mobile CTA — appears after scrolling past hero -->
+  <div class="sticky-cta" id="stickyCta" aria-hidden="true">
+    <a href="sms:+12083666111" class="sticky-cta-btn">
+      💬 Text (208) 366-6111
+    </a>
+  </div>
+
   <!-- Back to top -->
   <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
 
@@ -770,9 +777,12 @@
 
     document.querySelectorAll('[data-stagger]').forEach(el => staggerObserver.observe(el));
 
-    // Scroll progress bar + back to top
+    // Scroll progress bar + back to top + sticky CTA
     const scrollBar = document.getElementById('scrollProgress');
     const backToTop = document.getElementById('backToTop');
+    const stickyCta = document.getElementById('stickyCta');
+    const heroSection = document.getElementById('hero');
+    const contactSection = document.getElementById('contact');
 
     function onScroll() {
       const scrollTop = window.scrollY;
@@ -780,6 +790,15 @@
       const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
       if (scrollBar) scrollBar.style.width = pct + '%';
       if (backToTop) backToTop.classList.toggle('visible', scrollTop > 400);
+
+      // Sticky CTA: show after scrolling past hero, hide at contact section
+      if (stickyCta && heroSection) {
+        const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+        const contactTop = contactSection ? contactSection.offsetTop - window.innerHeight * 0.5 : Infinity;
+        const show = scrollTop > heroBottom - 100 && scrollTop < contactTop;
+        stickyCta.classList.toggle('visible', show);
+        stickyCta.setAttribute('aria-hidden', !show);
+      }
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });

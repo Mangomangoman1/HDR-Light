@@ -435,22 +435,47 @@ img { max-width: 100%; display: block; }
    SECTIONS
    ============================================ */
 section {
-  padding: 5rem 0;
+  padding: 6rem 0;
 }
 
 .section-alt {
   background: var(--bg-alt);
+  position: relative;
 }
 
-/* Soft fade-in at top of alt sections */
-.hero + .section-alt::before {
+/* Soft gradient transitions at section boundaries */
+.section-alt::before,
+.section-alt::after {
   content: '';
   display: block;
-  height: 80px;
-  margin-top: -80px;
-  margin-bottom: 0;
-  background: linear-gradient(to bottom, var(--bg), var(--bg-alt));
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 60px;
   pointer-events: none;
+  z-index: 1;
+}
+
+/* Top edge: bg → bg-alt fade */
+.section-alt::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--bg), var(--bg-alt));
+}
+
+/* Bottom edge: bg-alt → bg fade */
+.section-alt::after {
+  bottom: 0;
+  background: linear-gradient(to bottom, var(--bg-alt), var(--bg));
+}
+
+/* Last section-alt before footer: no bottom fade needed */
+#contact::after {
+  display: none;
+}
+
+/* Subtle separator between consecutive white-bg sections */
+section:not(.section-alt) + section:not(.section-alt) {
+  border-top: 1px solid var(--border);
 }
 
 .section-header {
@@ -1251,6 +1276,61 @@ section {
 }
 
 /* ============================================
+   STICKY MOBILE CTA
+   ============================================ */
+.sticky-cta {
+  display: none; /* hidden on desktop */
+}
+
+@media (max-width: 768px) {
+  .sticky-cta {
+    display: block;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 95;
+    padding: 0.75rem 1rem;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(to top, var(--bg) 60%, transparent);
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform 0.35s ease, opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .sticky-cta.visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sticky-cta-btn {
+    display: block;
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    background: var(--accent);
+    color: #fff;
+    font-size: var(--text-md);
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+    letter-spacing: 0.01em;
+  }
+
+  .sticky-cta-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Shift back-to-top up when sticky CTA is visible */
+  .sticky-cta.visible ~ .back-to-top.visible {
+    bottom: 5rem;
+  }
+}
+
+/* ============================================
    BACK TO TOP
    ============================================ */
 .back-to-top {
@@ -1390,6 +1470,7 @@ section {
   .hero { min-height: 80vh; padding: 6rem 0 3rem; }
   .hero h1 { font-size: 2.4rem; }
   section { padding: 3.5rem 0; }
+  .section-alt::before, .section-alt::after { height: 36px; }
   .hero-trust { gap: 1rem; }
   .cta-banner { padding: 2.5rem 1.5rem; }
   .timeline { padding-left: 2.75rem; }
