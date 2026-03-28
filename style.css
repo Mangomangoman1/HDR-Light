@@ -122,7 +122,10 @@ img { max-width: 100%; display: block; }
   transition: background var(--transition);
 }
 
-[data-theme="dark"] .nav,
+[data-theme="dark"] .nav {
+  background: rgba(15,17,23,0.85);
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .nav {
     background: rgba(15,17,23,0.85);
@@ -196,28 +199,57 @@ img { max-width: 100%; display: block; }
   height: 2px;
   background: var(--text);
   border-radius: 2px;
-  transition: transform var(--transition), opacity var(--transition);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
 }
 
-/* Mobile nav */
-.nav-mobile {
-  display: none;
-  padding: 1rem 1.5rem 1.5rem;
-  border-top: 1px solid var(--border);
+/* Hamburger → X animation */
+.nav-hamburger.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
 }
-.nav-mobile.open { display: block; }
+.nav-hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.nav-hamburger.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile nav drawer */
+.nav-mobile {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+  padding: 0 1.5rem;
+  border-top: 1px solid transparent;
+}
+.nav-mobile.open {
+  max-height: 400px;
+  padding: 1rem 1.5rem 1.5rem;
+  border-top-color: var(--border);
+}
 .nav-mobile ul { list-style: none; }
 .nav-mobile a {
   display: block;
   padding: 0.75rem 0;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 500;
   color: var(--text-secondary);
   border-bottom: 1px solid var(--border);
+  transition: color var(--transition);
+}
+.nav-mobile a:hover { color: var(--text); }
+
+.nav-mobile-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.5rem;
 }
 
 @media (max-width: 768px) {
   .nav-links { display: none; }
+  .nav-actions { display: none; }
   .nav-hamburger { display: flex; }
 }
 
@@ -426,9 +458,11 @@ section {
 .service-icon.blue { background: var(--accent-soft); color: var(--accent); }
 .service-icon.green { background: var(--green-soft); color: var(--green); }
 .service-icon.purple { background: #f3e8ff; color: #9333ea; }
+.service-icon.cyan { background: #ecfeff; color: #0891b2; }
 .service-icon.orange { background: #fff7ed; color: #ea580c; }
 
 [data-theme="dark"] .service-icon.purple { background: rgba(147,51,234,0.1); }
+[data-theme="dark"] .service-icon.cyan { background: rgba(8,145,178,0.1); }
 [data-theme="dark"] .service-icon.orange { background: rgba(234,88,12,0.1); }
 
 .service-card h3 {

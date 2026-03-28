@@ -172,6 +172,13 @@
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <div class="nav-mobile-actions">
+        <a href="sms:+12083666111" class="btn btn-primary btn-sm">💬 Text Me</a>
+        <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle dark mode">
+          <span class="icon-moon">🌙</span>
+          <span class="icon-sun">☀️</span>
+        </button>
+      </div>
     </div>
   </nav>
 
@@ -246,6 +253,12 @@
           <div class="service-icon purple">💻</div>
           <h3>Laptops & PCs</h3>
           <p>Mac and Windows. Screens, keyboards, batteries, storage upgrades, virus removal, data recovery.</p>
+        </div>
+
+        <div class="service-card" data-animate>
+          <div class="service-icon cyan">📋</div>
+          <h3>Tablets</h3>
+          <p>iPad, Samsung Galaxy Tab, Amazon Fire — cracked screens, dead batteries, charging issues. All brands and models.</p>
         </div>
 
         <div class="service-card" data-animate>
@@ -512,32 +525,38 @@
   </footer>
 
   <script>
-    // Theme toggle
-    const toggle = document.getElementById('themeToggle');
-    const stored = localStorage.getItem('theme');
-    if (stored) document.documentElement.setAttribute('data-theme', stored);
-
-    toggle?.addEventListener('click', () => {
+    // Theme toggle (both desktop and mobile)
+    function toggleTheme() {
       const current = document.documentElement.getAttribute('data-theme');
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('theme', next);
-    });
+    }
+    const stored = localStorage.getItem('theme');
+    if (stored) document.documentElement.setAttribute('data-theme', stored);
 
-    // Mobile nav
+    document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
+    document.getElementById('themeToggleMobile')?.addEventListener('click', toggleTheme);
+
+    // Mobile nav with hamburger animation
     const hamburger = document.getElementById('navHamburger');
     const mobileNav = document.getElementById('navMobile');
+
+    function closeMobileNav() {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
     hamburger?.addEventListener('click', () => {
-      const open = mobileNav.classList.toggle('open');
-      hamburger.setAttribute('aria-expanded', open);
+      const isOpen = mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('active', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
     });
 
     // Close mobile nav on link click
-    mobileNav?.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        mobileNav.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-      });
+    mobileNav?.querySelectorAll('a:not(.btn)').forEach(a => {
+      a.addEventListener('click', closeMobileNav);
     });
 
     // Scroll animations
