@@ -140,6 +140,9 @@
   <!-- Skip to content -->
   <a href="#hero" class="skip-link">Skip to main content</a>
 
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- ====== NAV ====== -->
   <nav class="nav">
     <div class="container nav-inner">
@@ -547,6 +550,9 @@
     </div>
   </footer>
 
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
+
   <script>
     // Remove no-js fallback class
     document.documentElement.classList.remove('no-js');
@@ -596,6 +602,23 @@
     }, { threshold: 0.1 });
 
     document.querySelectorAll('[data-animate]').forEach(el => animObserver.observe(el));
+
+    // Scroll progress bar + back to top
+    const scrollBar = document.getElementById('scrollProgress');
+    const backToTop = document.getElementById('backToTop');
+
+    function onScroll() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      if (scrollBar) scrollBar.style.width = pct + '%';
+      if (backToTop) backToTop.classList.toggle('visible', scrollTop > 400);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    backToTop?.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
     // Active nav link tracking
     const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
