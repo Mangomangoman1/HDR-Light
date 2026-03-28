@@ -315,6 +315,12 @@ img { max-width: 100%; display: block; }
   font-size: var(--text-sm);
 }
 
+/* Section-ending CTA wrapper */
+.section-cta {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
 /* ============================================
    HERO
    ============================================ */
@@ -1315,6 +1321,26 @@ section {
   transform: translateY(0);
 }
 
+/* Staggered children — each child fades in sequentially */
+[data-stagger] > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+[data-stagger].stagger-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delay each child by 80ms more than the previous */
+[data-stagger].stagger-visible > *:nth-child(1) { transition-delay: 0ms; }
+[data-stagger].stagger-visible > *:nth-child(2) { transition-delay: 80ms; }
+[data-stagger].stagger-visible > *:nth-child(3) { transition-delay: 160ms; }
+[data-stagger].stagger-visible > *:nth-child(4) { transition-delay: 240ms; }
+[data-stagger].stagger-visible > *:nth-child(5) { transition-delay: 320ms; }
+[data-stagger].stagger-visible > *:nth-child(6) { transition-delay: 400ms; }
+
 /* Fallback: if JS hasn't run after 3s, show content anyway */
 @keyframes fallback-show {
   to { opacity: 1; transform: none; }
@@ -1322,6 +1348,11 @@ section {
 
 .no-js [data-animate],
 [data-animate]:not(.visible) {
+  animation: fallback-show 0s 3s forwards;
+}
+
+.no-js [data-stagger] > *,
+[data-stagger]:not(.stagger-visible) > * {
   animation: fallback-show 0s 3s forwards;
 }
 
@@ -1334,9 +1365,11 @@ section {
     scroll-behavior: auto !important;
   }
 
-  [data-animate] {
+  [data-animate],
+  [data-stagger] > * {
     opacity: 1 !important;
     transform: none !important;
+    transition-delay: 0ms !important;
   }
 }
 

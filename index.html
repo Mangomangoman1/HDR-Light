@@ -256,36 +256,36 @@
         <p>Cracked screen, dead battery, mystery glitch — I've got you covered.</p>
       </div>
 
-      <div class="services-grid">
-        <div class="service-card" data-animate>
+      <div class="services-grid" data-stagger>
+        <div class="service-card">
           <div class="service-icon blue">📱</div>
           <h3>iPhone & iPad</h3>
           <p>Screens, batteries, charging ports, buttons, water damage. All models, same-day service.</p>
           <span class="service-time">⚡ 30–90 min</span>
         </div>
 
-        <div class="service-card" data-animate>
+        <div class="service-card">
           <div class="service-icon green">🤖</div>
           <h3>Android Phones</h3>
           <p>Samsung, Google Pixel, OnePlus, and more. Screens, batteries, ports — fixed fast.</p>
           <span class="service-time">⚡ Same day</span>
         </div>
 
-        <div class="service-card" data-animate>
+        <div class="service-card">
           <div class="service-icon purple">💻</div>
           <h3>Laptops & PCs</h3>
           <p>Mac and Windows. Screens, keyboards, batteries, storage upgrades, virus removal, data recovery.</p>
           <span class="service-time">🕐 1–2 business days</span>
         </div>
 
-        <div class="service-card" data-animate>
+        <div class="service-card">
           <div class="service-icon cyan">📋</div>
           <h3>Tablets</h3>
           <p>iPad, Samsung Galaxy Tab, Amazon Fire — cracked screens, dead batteries, charging issues. All brands and models.</p>
           <span class="service-time">⚡ Same day</span>
         </div>
 
-        <div class="service-card" data-animate>
+        <div class="service-card">
           <div class="service-icon orange">🔧</div>
           <h3>Diagnostics & Tune-ups</h3>
           <p>Not sure what's wrong? Every repair starts with a thorough diagnosis. Sluggish device? I'll get it running like new.</p>
@@ -293,7 +293,7 @@
         </div>
       </div>
 
-      <div style="text-align: center; margin-top: 2.5rem;" data-animate>
+      <div class="section-cta" data-animate>
         <span class="warranty-badge">🛡️ 40-day warranty on all repairs</span>
       </div>
     </div>
@@ -320,7 +320,7 @@
           </p>
         </div>
 
-        <div class="pricing-highlights">
+        <div class="pricing-highlights" data-stagger>
           <div class="pricing-highlight">
             <span class="pricing-highlight-icon">💬</span>
             <div>
@@ -345,7 +345,7 @@
         </div>
       </div>
 
-      <div style="text-align: center; margin-top: 2rem;" data-animate>
+      <div class="section-cta" data-animate>
         <a href="sms:+12083666111" class="btn btn-primary">💬 Text for a quote</a>
       </div>
     </div>
@@ -441,23 +441,23 @@
         <p>One person, start to finish. No ticket queues, no surprises, no runaround.</p>
       </div>
 
-      <div class="trust-grid">
-        <div class="trust-item" data-animate>
+      <div class="trust-grid" data-stagger>
+        <div class="trust-item">
           <div class="trust-icon">🙋</div>
           <h3>Me, personally</h3>
           <p>You're not a ticket number. I do the repair myself and text you directly — start to finish.</p>
         </div>
-        <div class="trust-item" data-animate>
+        <div class="trust-item">
           <div class="trust-icon">⚡</div>
           <h3>Under 2hr response</h3>
           <p>Text me and I'll get back to you fast. No waiting on hold, no email chains.</p>
         </div>
-        <div class="trust-item" data-animate>
+        <div class="trust-item">
           <div class="trust-icon">💰</div>
           <h3>Upfront pricing</h3>
           <p>You get a firm quote before any work starts. No surprises, no upsells, no hidden fees.</p>
         </div>
-        <div class="trust-item" data-animate>
+        <div class="trust-item">
           <div class="trust-icon">📦</div>
           <h3>Mail-in statewide</h3>
           <p>Not in the valley? Ship it to me from anywhere in Idaho. Insured, tracked, with text updates.</p>
@@ -475,7 +475,7 @@
         <p>I serve the Wood River Valley in person — and all of Idaho by mail. Safe, fast, and fully insured.</p>
       </div>
 
-      <div class="mailin-steps" data-animate>
+      <div class="mailin-steps" data-stagger>
         <div class="mailin-step">
           <div class="mailin-step-num">1</div>
           <div class="mailin-step-body">
@@ -513,7 +513,7 @@
         </div>
       </div>
 
-      <div style="text-align: center; margin-top: 2rem;" data-animate>
+      <div class="section-cta" data-animate>
         <a href="sms:+12083666111" class="btn btn-primary">💬 Text to get started</a>
       </div>
     </div>
@@ -636,7 +636,7 @@
         </div>
       </div>
 
-      <div class="contact-details" data-animate>
+      <div class="contact-details" data-stagger>
         <div class="contact-detail-card">
           <div class="contact-detail-icon">🕐</div>
           <div class="contact-detail-body">
@@ -757,6 +757,18 @@
     }, { threshold: 0.1 });
 
     document.querySelectorAll('[data-animate]').forEach(el => animObserver.observe(el));
+
+    // Staggered grid observer — children cascade in sequentially
+    const staggerObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('stagger-visible');
+          staggerObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('[data-stagger]').forEach(el => staggerObserver.observe(el));
 
     // Scroll progress bar + back to top
     const scrollBar = document.getElementById('scrollProgress');
