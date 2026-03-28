@@ -4,7 +4,7 @@
 
 /* --- Reset & Base --- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
 
 :root {
   --white: #ffffff;
@@ -160,9 +160,14 @@ img { max-width: 100%; display: block; }
   transition: color var(--transition), background var(--transition);
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--text);
   background: var(--accent-soft);
+}
+
+.nav-links a.active {
+  color: var(--accent);
 }
 
 .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
@@ -427,8 +432,15 @@ section {
    ============================================ */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 1.25rem;
+}
+
+/* At ≥780px force 3 columns so 5 cards = 3+2 (not 2+2+1 orphan) */
+@media (min-width: 780px) {
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .service-card {
@@ -914,6 +926,25 @@ section {
 }
 
 /* ============================================
+   FOCUS STYLES (A11Y)
+   ============================================ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.btn:focus-visible {
+  outline-offset: 4px;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Don't show focus ring on mouse click */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ============================================
    ANIMATIONS
    ============================================ */
 [data-animate] {
@@ -925,6 +956,31 @@ section {
 [data-animate].visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Fallback: if JS hasn't run after 3s, show content anyway */
+@keyframes fallback-show {
+  to { opacity: 1; transform: none; }
+}
+
+.no-js [data-animate],
+[data-animate]:not(.visible) {
+  animation: fallback-show 0s 3s forwards;
+}
+
+/* Reduced motion: disable all animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* ============================================

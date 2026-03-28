@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -548,6 +548,9 @@
   </footer>
 
   <script>
+    // Remove no-js fallback class
+    document.documentElement.classList.remove('no-js');
+
     // Theme toggle (both desktop and mobile)
     function toggleTheme() {
       const current = document.documentElement.getAttribute('data-theme');
@@ -583,16 +586,33 @@
     });
 
     // Scroll animations
-    const observer = new IntersectionObserver((entries) => {
+    const animObserver = new IntersectionObserver((entries) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
           e.target.classList.add('visible');
-          observer.unobserve(e.target);
+          animObserver.unobserve(e.target);
         }
       });
     }, { threshold: 0.1 });
 
-    document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+    document.querySelectorAll('[data-animate]').forEach(el => animObserver.observe(el));
+
+    // Active nav link tracking
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+
+    sections.forEach(s => navObserver.observe(s));
   </script>
 
 </body>
