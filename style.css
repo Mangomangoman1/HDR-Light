@@ -444,41 +444,144 @@ section {
 }
 
 /* ============================================
-   HOW IT WORKS
+   HOW IT WORKS — TIMELINE
    ============================================ */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
-  counter-reset: step;
-}
-
-.step {
-  text-align: center;
+.timeline {
   position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  padding-left: 3rem;
 }
 
-.step-number {
-  width: 48px;
-  height: 48px;
+.timeline-line {
+  position: absolute;
+  left: 1.05rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.timeline-step {
+  position: relative;
+  display: flex;
+  gap: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.timeline-step:last-child { padding-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -3rem;
+  top: 0.15rem;
+  width: 38px;
+  height: 38px;
   background: var(--accent-soft);
-  color: var(--accent);
+  border: 2px solid var(--accent-border);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 1.1rem;
-  margin: 0 auto 1.25rem;
+  font-size: 1.05rem;
+  z-index: 2;
+  flex-shrink: 0;
 }
 
-.step h3 {
+.timeline-dot--done {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+
+.timeline-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.timeline-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.timeline-content h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+
+.timeline-content p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.timeline-example {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  border-left: 3px solid var(--accent-border);
+}
+
+.timeline-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-alt);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+}
+
+.timeline-tag--green {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.how-cta {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+/* ============================================
+   WHY ME — TRUST GRID
+   ============================================ */
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.trust-item {
+  text-align: center;
+  padding: 1.75rem 1.25rem;
+}
+
+.trust-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.trust-item h3 {
   font-size: 1.05rem;
   font-weight: 700;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
-.step p {
+.trust-item p {
   font-size: 0.9rem;
   color: var(--text-secondary);
   line-height: 1.6;
@@ -682,6 +785,11 @@ section {
   .hero h1 { font-size: 2.4rem; }
   section { padding: 3.5rem 0; }
   .hero-trust { gap: 1rem; }
-  .steps { gap: 1.5rem; }
   .cta-section { padding: 3rem 1.5rem; }
+  .timeline { padding-left: 2.75rem; }
+  .timeline-dot { left: -2.75rem; width: 34px; height: 34px; font-size: 0.95rem; }
+  .timeline-line { left: 0.8rem; }
+  .timeline-step { gap: 1rem; }
+  .trust-grid { gap: 0.75rem; }
+  .trust-item { padding: 1.25rem 1rem; }
 }
