@@ -664,78 +664,175 @@ section {
 }
 
 /* ============================================
-   CONTACT / CTA
+   CONTACT / CTA BANNER
    ============================================ */
-.cta-section {
-  text-align: center;
-  background: var(--accent-soft);
+.cta-banner {
+  background: var(--accent);
   border-radius: var(--radius);
-  padding: 4rem 2rem;
-  max-width: 720px;
-  margin: 0 auto;
+  padding: 3.5rem 3rem;
+  box-shadow: 0 4px 24px rgba(59,130,246,0.2);
+  position: relative;
+  overflow: hidden;
 }
 
-.cta-section h2 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 800;
-  margin-bottom: 0.75rem;
+/* Subtle decorative glow */
+.cta-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
 }
 
-.cta-section p {
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  margin-bottom: 2rem;
-  line-height: 1.7;
-}
-
-/* ============================================
-   CONTACT INFO
-   ============================================ */
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.25rem;
-  max-width: 720px;
-  margin: 2.5rem auto 0;
-}
-
-.contact-card {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1.25rem;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  transition: box-shadow var(--transition);
-}
-
-.contact-card:hover { box-shadow: var(--shadow-sm); }
-
-.contact-card-icon {
-  width: 40px;
-  height: 40px;
+[data-theme="dark"] .cta-banner {
   background: var(--accent-soft);
-  color: var(--accent);
-  border-radius: 10px;
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--shadow-lg);
+}
+
+.cta-banner-inner {
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 1.15rem;
+  justify-content: space-between;
+  gap: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.cta-banner-text h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 0.6rem;
+  line-height: 1.2;
+}
+
+[data-theme="dark"] .cta-banner-text h2 { color: var(--text); }
+
+.cta-banner-text p {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.65;
+  max-width: 440px;
+}
+
+[data-theme="dark"] .cta-banner-text p { color: var(--text-secondary); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cta-banner {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    box-shadow: var(--shadow-lg);
+  }
+  :root:not([data-theme="light"]) .cta-banner-text h2 { color: var(--text); }
+  :root:not([data-theme="light"]) .cta-banner-text p { color: var(--text-secondary); }
+  :root:not([data-theme="light"]) .cta-banner .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  :root:not([data-theme="light"]) .cta-banner .btn-outline {
+    border-color: var(--border);
+    color: var(--text-secondary);
+  }
+}
+
+.cta-banner-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   flex-shrink: 0;
 }
 
-.contact-card strong {
-  display: block;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  font-weight: 600;
-  margin-bottom: 0.15rem;
+.cta-banner .btn-primary {
+  background: #fff;
+  color: var(--accent);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+.cta-banner .btn-primary:hover {
+  background: #f0f7ff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
 }
 
-.contact-card span {
+[data-theme="dark"] .cta-banner .btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.cta-banner .btn-outline {
+  border-color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.9);
+}
+.cta-banner .btn-outline:hover {
+  border-color: #fff;
+  color: #fff;
+  background: rgba(255,255,255,0.1);
+}
+
+[data-theme="dark"] .cta-banner .btn-outline {
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.btn-lg {
+  padding: 1rem 2.2rem;
+  font-size: 1.1rem;
+}
+
+.text-muted { color: var(--text-muted); }
+
+/* Contact detail cards */
+.contact-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.contact-detail-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: box-shadow var(--transition);
+}
+
+.contact-detail-card:hover { box-shadow: var(--shadow-sm); }
+
+.contact-detail-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.contact-detail-body h4 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.contact-detail-body p {
   font-size: 0.95rem;
+  line-height: 1.55;
   font-weight: 500;
+}
+
+.contact-detail-body strong {
+  font-weight: 600;
 }
 
 /* ============================================
@@ -744,41 +841,60 @@ section {
 .footer {
   border-top: 1px solid var(--border);
   padding: 3rem 0 2rem;
-  text-align: center;
 }
 
-.footer-inner {
+.footer-top {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+  padding-bottom: 2rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
 }
 
+.footer-brand-block {}
 .footer-brand {
   font-weight: 700;
-  font-size: 1rem;
-  margin-bottom: 0.25rem;
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+.footer-tagline {
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }
 
-.footer-links {
+.footer-nav {
   display: flex;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  justify-content: center;
+  gap: 3.5rem;
 }
 
-.footer-links a {
+.footer-col h5 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.footer-col a {
+  display: block;
   font-size: 0.9rem;
   color: var(--text-secondary);
+  padding: 0.25rem 0;
   transition: color var(--transition);
 }
 
-.footer-links a:hover { color: var(--accent); }
+.footer-col a:hover { color: var(--accent); }
+
+.footer-bottom {
+  text-align: center;
+}
 
 .footer-copy {
   font-size: 0.8rem;
   color: var(--text-muted);
-  margin-top: 1.5rem;
 }
 
 /* ============================================
@@ -814,12 +930,22 @@ section {
 /* ============================================
    RESPONSIVE
    ============================================ */
+@media (max-width: 768px) {
+  .cta-banner-inner { flex-direction: column; text-align: center; gap: 2rem; }
+  .cta-banner-text p { max-width: 100%; }
+  .cta-banner-actions { width: 100%; }
+  .cta-banner-actions .btn { width: 100%; }
+  .contact-details { grid-template-columns: 1fr; gap: 1rem; }
+  .footer-top { flex-direction: column; gap: 2rem; }
+  .footer-nav { gap: 2.5rem; }
+}
+
 @media (max-width: 640px) {
   .hero { min-height: 80vh; padding: 6rem 0 3rem; }
   .hero h1 { font-size: 2.4rem; }
   section { padding: 3.5rem 0; }
   .hero-trust { gap: 1rem; }
-  .cta-section { padding: 3rem 1.5rem; }
+  .cta-banner { padding: 2.5rem 1.5rem; }
   .timeline { padding-left: 2.75rem; }
   .timeline-dot { left: -2.75rem; width: 34px; height: 34px; font-size: 0.95rem; }
   .timeline-line { left: 0.8rem; }
