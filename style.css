@@ -746,18 +746,34 @@ section {
 
 .trust-item {
   text-align: center;
-  padding: 1.75rem 1.25rem;
+  padding: 2rem 1.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.trust-item:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
 }
 
 .trust-icon {
-  font-size: 2rem;
-  margin-bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  font-size: 1.6rem;
+  margin-bottom: 1.25rem;
 }
 
 .trust-item h3 {
   font-size: 1.05rem;
   font-weight: 700;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .trust-item p {
