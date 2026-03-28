@@ -767,6 +767,111 @@ section {
 }
 
 /* ============================================
+   MAIL-IN
+   ============================================ */
+.mailin-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto 2.5rem;
+}
+
+.mailin-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.mailin-step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.mailin-step-body h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.mailin-step-body p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.mailin-coverage {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.mailin-coverage-inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background: var(--bg-alt);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+}
+
+.mailin-local,
+.mailin-state {
+  flex: 1;
+  text-align: center;
+}
+
+.mailin-local h4,
+.mailin-state h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mailin-local p,
+.mailin-state p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.mailin-divider {
+  width: 1px;
+  height: 48px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .mailin-steps {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 400px;
+  }
+
+  .mailin-coverage-inner {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .mailin-divider {
+    width: 80%;
+    height: 1px;
+  }
+}
+
+/* ============================================
    FAQ
    ============================================ */
 .faq-list {
